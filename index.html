@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Nainika Kaware — Java Backend Developer portfolio specializing in Spring Boot, Spring Security (RBAC/JWT), AWS VOD, Razorpay, Hibernate, JPA, MyBatis, and MySQL."/>
+    <title>Nainika Kaware — Java Backend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: { extend: {
+            colors: { ink: '#14231e', navy: '#122b35', sage: '#9fb6a5', lime: '#d4ef72', paper: '#f6f7f2', line: '#dfe5dc' },
+            fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'], display: ['DM Sans', 'ui-sans-serif', 'system-ui'], mono: ['IBM Plex Mono', 'ui-monospace'] }
+          }}
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background: #f6f7f2; color: #14231e; }
+        .grid-paper { background-image: linear-gradient(#e8ece5 1px, transparent 1px), linear-gradient(90deg, #e8ece5 1px, transparent 1px); background-size: 28px 28px; }
+        .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+        .fade-up.show { opacity: 1; transform: translateY(0); }
+        .bar { transform-origin: bottom; animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+        .nav-shadow { box-shadow: 0 8px 24px rgba(20,35,30,.06); }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-lime selection:text-ink">
+<header id="top" class="fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10" aria-label="Primary navigation">
+        <a href="#top" class="font-display text-lg font-bold tracking-tight">Nainika Kaware<span class="text-sage">.</span></a>
+        <div class="hidden items-center gap-7 text-sm font-medium text-ink/65 md:flex">
+            <a href="#about" class="transition hover:text-ink">About</a>
+            <a href="#skills" class="transition hover:text-ink">Skills</a>
+            <a href="#projects" class="transition hover:text-ink">Projects</a>
+            <a href="#certifications" class="transition hover:text-ink">Certifications</a>
+            <a href="#contact" class="transition hover:text-ink">Contact</a>
+            <a href="resume/Nainika_Kaware_Java_Backend_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer"
+               class="transition hover:text-ink" data-resume-link>Resume</a>
+        </div>
+        <a href="mailto:nainikapkaware19@gmail.com"
+           class="hidden rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition hover:bg-navy sm:block">Let's
+            connect <span class="ml-1 text-lime">↗</span></a>
+        <button id="menuButton" class="rounded-full border border-line p-2 md:hidden" aria-label="Open menu"
+                aria-expanded="false"><span class="text-xl">☰</span></button>
+    </nav>
+    <div id="mobileMenu" class="hidden border-t border-line bg-paper px-6 py-4 md:hidden">
+        <div class="flex flex-col gap-4 text-sm font-medium">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#contact">Contact</a>
+            <a href="resume/Nainika_Kaware_Java_Backend_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer" data-resume-link>Resume</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="grid-paper relative overflow-hidden border-b border-line pt-36 lg:pt-44">
+        <div class="mx-auto grid max-w-7xl gap-14 px-6 pb-20 lg:grid-cols-[1.1fr_.9fr] lg:px-10 lg:pb-28">
+            <div class="fade-up self-end">
+                <p class="mb-7 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.2em] text-ink/55">
+                    <span class="h-2 w-2 rounded-full bg-lime ring-4 ring-lime/30"></span> Java × Spring Boot × Cloud Architecture
+                </p>
+                <h1 class="max-w-3xl font-display text-5xl font-semibold leading-[.98] tracking-[-.06em] text-ink sm:text-7xl lg:text-[6.4rem]">
+                    Backend systems<br><span class="text-sage">built to scale</span><span class="text-ink">.</span></h1>
+                <p class="mt-8 max-w-xl text-base leading-7 text-ink/65 sm:text-lg">I’m Nainika Kaware, a Java Backend Developer with 3+ years of experience architecting scalable RESTful APIs, enterprise RBAC security frameworks, AWS Video on Demand streaming pipelines, and high-performance MySQL data layers.</p>
+                <div class="mt-9 flex flex-wrap items-center gap-4">
+                    <a href="#projects"
+                       class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-navy">Explore
+                        my work <span class="ml-2 text-lime">↓</span></a>
+                    <a href="mailto:nainikapkaware19@gmail.com"
+                       class="text-sm font-semibold underline decoration-sage decoration-2 underline-offset-4 hover:text-sage">Get
+                        in touch</a>
+                </div>
+            </div>
+            <div class="fade-up relative flex min-h-[360px] items-center justify-center lg:min-h-[470px]">
+                <div class="absolute right-4 top-6 h-64 w-64 rounded-full bg-lime/55 blur-3xl"></div>
+                <div class="relative w-full max-w-[430px] rounded-[2rem] border border-white/80 bg-navy p-6 shadow-2xl shadow-navy/20 sm:p-8">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="font-mono text-[10px] uppercase tracking-[.2em] text-white/50">Backend / 2026</p>
+                            <p class="mt-2 text-2xl font-semibold tracking-tight text-white">Resilient by design.</p>
+                        </div>
+                        <div class="rounded-full bg-lime px-3 py-1 font-mono text-[10px] font-semibold text-ink">Spring Boot 3</div>
+                    </div>
+                    <div class="mt-10 flex h-36 items-end gap-2 border-b border-white/15 px-1 pb-0">
+                        <div class="bar h-[35%] flex-1 rounded-t bg-white/20" style="animation-delay:.05s" title="Validation Defects -40%"></div>
+                        <div class="bar h-[48%] flex-1 rounded-t bg-white/30" style="animation-delay:.1s" title="Query Execution -45%"></div>
+                        <div class="bar h-[56%] flex-1 rounded-t bg-white/25" style="animation-delay:.15s" title="p95 Latency -50%"></div>
+                        <div class="bar h-[68%] flex-1 rounded-t bg-sage" style="animation-delay:.2s" title="VOD Buffering -60%"></div>
+                        <div class="bar h-[76%] flex-1 rounded-t bg-sage" style="animation-delay:.25s" title="25+ REST APIs"></div>
+                        <div class="bar h-[86%] flex-1 rounded-t bg-lime" style="animation-delay:.3s" title="80%+ JUnit Coverage"></div>
+                        <div class="bar h-[92%] flex-1 rounded-t bg-lime" style="animation-delay:.35s" title="Sub-150ms Latency"></div>
+                        <div class="bar h-[98%] flex-1 rounded-t bg-white" style="animation-delay:.4s" title="Zero Duplicate Tx"></div>
+                    </div>
+                    <div class="mt-5 grid grid-cols-3 gap-3">
+                        <div>
+                            <p class="font-mono text-[10px] uppercase tracking-widest text-white/45">APIs Built</p>
+                            <p class="mt-1 font-display text-2xl font-semibold text-white">25+</p>
+                        </div>
+                        <div>
+                            <p class="font-mono text-[10px] uppercase tracking-widest text-white/45">p95 Latency</p>
+                            <p class="mt-1 font-display text-2xl font-semibold text-lime">↓ 50%</p>
+                        </div>
+                        <div>
+                            <p class="font-mono text-[10px] uppercase tracking-widest text-white/45">Test Cov.</p>
+                            <p class="mt-1 font-display text-2xl font-semibold text-white">80%+</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-line bg-paper/70">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4 font-mono text-[10px] uppercase tracking-[.18em] text-ink/45 lg:px-10">
+                <span>Java 11/17 · Spring Boot · RBAC / JWT · AWS VOD · MyBatis · MySQL</span>
+                <span>Based in India · Immediate Joiner (0 Days Notice)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01 / ABOUT -->
+    <section id="about" class="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+        <div class="grid gap-14 lg:grid-cols-[.7fr_1.3fr] lg:gap-24">
+            <div class="fade-up">
+                <p class="font-mono text-xs uppercase tracking-[.2em] text-sage">01 / Engineering Approach</p>
+                <h2 class="mt-5 max-w-sm font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+                    Make complex backends <span class="text-sage">dependable.</span></h2>
+            </div>
+            <div class="fade-up max-w-2xl text-lg leading-8 text-ink/70">
+                <p>I design and operate backend systems where API clarity, strict access control, and database efficiency work together. From architecting 25+ RESTful CRUD endpoints with centralized exception handling and input validation to securing multi-tier workflows with Spring Security and stateless JWT, every layer is built for maintainability.</p>
+                <p class="mt-6">My engineering focus spans hybrid ORM persistence (Spring Data JPA/Hibernate paired with MyBatis dynamic XML mappers), MySQL query optimization with composite B-Tree indexes and HikariCP pooling, cryptographic Razorpay webhook reconciliation, and adaptive HLS streaming on AWS MediaConvert and CloudFront.</p>
+                <div class="mt-10 grid grid-cols-2 gap-8 border-t border-line pt-6 sm:grid-cols-3">
+                    <div>
+                        <p class="font-display text-3xl font-semibold">25+</p>
+                        <p class="mt-1 text-xs uppercase tracking-wider text-ink/45">RESTful CRUD APIs</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl font-semibold">&lt;150ms</p>
+                        <p class="mt-1 text-xs uppercase tracking-wider text-ink/45">Avg API Latency</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl font-semibold">80%+</p>
+                        <p class="mt-1 text-xs uppercase tracking-wider text-ink/45">JUnit &amp; Mockito Coverage</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 / TECHNICAL SKILLS -->
+    <section id="skills" class="bg-navy px-6 py-24 text-white lg:px-10 lg:py-32">
+        <div class="mx-auto max-w-7xl">
+            <div class="fade-up flex flex-col justify-between gap-6 border-b border-white/15 pb-10 sm:flex-row sm:items-end">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-[.2em] text-lime">02 / Technical Stack</p>
+                    <h2 class="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-6xl">Engineered for <span
+                            class="text-sage">production.</span></h2>
+                </div>
+                <p class="max-w-xs text-sm leading-6 text-white/55">Full-lifecycle Java backend stack covering API architecture, RBAC security, hybrid ORM persistence, and AWS cloud delivery.</p>
+            </div>
+
+            <div class="fade-up mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                    <p class="font-mono text-xs uppercase tracking-wider text-lime">01 / Core Java &amp; Frameworks</p>
+                    <h3 class="mt-3 font-display text-xl font-semibold">Backend &amp; APIs</h3>
+                    <p class="mt-3 text-sm leading-6 text-white/70">Java 11/17, Core Java (OOP, Collections, Multithreading, Streams API), Spring Boot 3.x, Spring MVC, RESTful Web Services, CRUD Operations, Microservices, JSON.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                    <p class="font-mono text-xs uppercase tracking-wider text-lime">02 / Security &amp; Payments</p>
+                    <h3 class="mt-3 font-display text-xl font-semibold">Access &amp; Integrity</h3>
+                    <p class="mt-3 text-sm leading-6 text-white/70">Spring Security 6.x, Role-Based Access Control (RBAC), Stateless JWT Authentication, Razorpay Payment Gateway (Orders API &amp; HMAC-SHA256 Webhooks).</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                    <p class="font-mono text-xs uppercase tracking-wider text-lime">03 / Data &amp; Persistence</p>
+                    <h3 class="mt-3 font-display text-xl font-semibold">Hybrid ORM &amp; SQL</h3>
+                    <p class="mt-3 text-sm leading-6 text-white/70">MySQL 8.0, SQL, Hibernate 6.x, Spring Data JPA, MyBatis 3.x (Dynamic XML Mappers), HikariCP Connection Pooling, EXPLAIN Plans, Composite B-Tree Indexing.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                    <p class="font-mono text-xs uppercase tracking-wider text-lime">04 / Cloud &amp; Media Streaming</p>
+                    <h3 class="mt-3 font-display text-xl font-semibold">AWS &amp; VOD Pipelines</h3>
+                    <p class="mt-3 text-sm leading-6 text-white/70">Amazon Web Services (EC2, S3, RDS), AWS Video on Demand (VOD), AWS Elemental MediaConvert (Adaptive HLS Transcoding), Amazon CloudFront (Signed URLs).</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                    <p class="font-mono text-xs uppercase tracking-wider text-lime">05 / Testing &amp; Quality</p>
+                    <h3 class="mt-3 font-display text-xl font-semibold">Verification &amp; Docs</h3>
+                    <p class="mt-3 text-sm leading-6 text-white/70">JUnit 5, Mockito (80%+ Service &amp; Security Coverage), Centralized Exception Handling, Input Validation Filters, Postman, Swagger / OpenAPI.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                    <p class="font-mono text-xs uppercase tracking-wider text-lime">06 / Build &amp; Workflow</p>
+                    <h3 class="mt-3 font-display text-xl font-semibold">Delivery Practices</h3>
+                    <p class="mt-3 text-sm leading-6 text-white/70">Apache Maven 3.x, Git &amp; GitHub, Peer Code Reviews, Agile / Scrum Sprints, Layered Architecture, Clean REST Contracts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 / PROJECTS -->
+    <section id="projects" class="bg-[#e9efe1] px-6 py-24 lg:px-10 lg:py-32">
+        <div class="mx-auto max-w-7xl">
+            <div class="fade-up flex flex-col justify-between gap-6 border-b border-ink/10 pb-8 sm:flex-row sm:items-end">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-[.2em] text-sage">03 / Featured Platforms</p>
+                    <h2 class="mt-5 max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-6xl">Systems built for <span class="text-sage">real-world scale.</span></h2>
+                </div>
+                <p class="max-w-xs text-sm leading-6 text-ink/55">End-to-end backend platforms combining high-throughput APIs, payment reconciliation, RBAC security, and cloud streaming.</p>
+            </div>
+            <div class="mt-10 grid gap-5 md:grid-cols-2">
+                <article class="fade-up flex flex-col justify-between rounded-3xl bg-paper p-7 sm:p-9">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-wider text-ink/45">01 / EdTech &amp; Cloud Video Streaming</p>
+                        <h3 class="mt-3 font-display text-2xl font-semibold">Maths Veda</h3>
+                        <p class="mt-1 text-sm font-medium text-sage">Cloud VOD &amp; Course Marketplace Platform</p>
+                        <ul class="mt-6 space-y-4 text-sm leading-6 text-ink/65">
+                            <li class="border-t border-line pt-4">Architected 25+ RESTful CRUD APIs in Spring Boot for course listings, user catalogs, and student enrollments with sub-150ms average latency and 40% fewer validation defects.</li>
+                            <li class="border-t border-line pt-4">Engineered an automated AWS Video on Demand (VOD) pipeline using Amazon S3, AWS Elemental MediaConvert (adaptive HLS), and CloudFront signed URLs — cutting initial buffering by 60% and bandwidth costs by 35%.</li>
+                            <li class="border-t border-line pt-4">Integrated Razorpay payment gateway with cryptographic HMAC-SHA256 webhook validation for automated checkout reconciliation and zero duplicate transactions.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-5 font-mono text-[11px] text-ink/70">
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">Java &amp; Spring Boot</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">JWT / RBAC</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">AWS VOD / MediaConvert</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">CloudFront</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">Razorpay</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">MySQL</span>
+                    </div>
+                </article>
+
+                <article class="fade-up flex flex-col justify-between rounded-3xl bg-paper p-7 sm:p-9">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-wider text-ink/45">02 / Industrial Tracking &amp; Security</p>
+                        <h3 class="mt-3 font-display text-2xl font-semibold">Rudram Cosmo Tube</h3>
+                        <p class="mt-1 text-sm font-medium text-sage">Factory Asset Tracking &amp; Wastage Control Platform</p>
+                        <ul class="mt-6 space-y-4 text-sm leading-6 text-ink/65">
+                            <li class="border-t border-line pt-4">Engineered an industrial tracking platform monitoring physical manufacturing assets and material lifecycles with automated scrap and discrepancy algorithms, reducing factory material wastage by 18%.</li>
+                            <li class="border-t border-line pt-4">Designed a multi-tiered Role-Based Access Control (RBAC) framework with Spring Security, stateless JWT, and relational User-Role-Permission schemas for plant managers, auditors, and operators.</li>
+                            <li class="border-t border-line pt-4">Implemented hybrid persistence pairing Spring Data JPA/Hibernate with MyBatis dynamic XML mappers (45% faster report queries) and tuned MySQL composite B-Tree indexes + HikariCP (50% lower p95 latency).</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-5 font-mono text-[11px] text-ink/70">
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">Spring Security (RBAC)</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">MyBatis &amp; JPA</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">MySQL 8.0</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">HikariCP</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">AWS RDS</span>
+                        <span class="rounded-full bg-[#e9efe1] px-3 py-1">JUnit 5 &amp; Mockito</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 / EDUCATION & IEEE PUBLICATION -->
+    <section id="education" class="bg-navy px-6 py-24 text-white lg:px-10 lg:py-32">
+        <div class="mx-auto max-w-7xl">
+            <div class="fade-up grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-start">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-[.2em] text-lime">04 / Education &amp; Research</p>
+                    <h2 class="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Academic roots &amp; <span class="text-sage">research.</span></h2>
+                    <div class="mt-8 space-y-6 border-t border-white/15 pt-6">
+                        <div>
+                            <p class="font-mono text-xs uppercase tracking-wider text-lime">2019 – 2023 · Full Time</p>
+                            <h3 class="mt-2 font-display text-xl font-semibold">B.E. in Electronics &amp; Telecommunication</h3>
+                            <p class="mt-1 text-sm text-white/70">Yeshwantrao Chavan College of Engineering (YCCE), Nagpur</p>
+                            <p class="mt-1 text-xs text-white/50">Minors in Cloud Computing &amp; Big Data Analytics</p>
+                        </div>
+                        <div class="border-t border-white/10 pt-5">
+                            <p class="font-mono text-xs uppercase tracking-wider text-lime">2026 – 2027 · Part Time</p>
+                            <h3 class="mt-2 font-display text-xl font-semibold">Executive MBA Training — Financial &amp; Investment Management</h3>
+                            <p class="mt-1 text-sm text-white/70">National Institute of Business Management (NIBM Global)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-3xl border border-white/15 bg-white/[0.04] p-7 sm:p-9">
+                    <p class="font-mono text-xs uppercase tracking-wider text-white/45">Published IEEE White Paper · Jun 2023</p>
+                    <h3 class="mt-4 font-display text-3xl font-semibold">Prevention of Jamming Attacks in MANET</h3>
+                    <p class="mt-3 font-mono text-xs text-sage">IEEE Digital Library (IEEE ICAC3N)</p>
+                    <p class="mt-5 text-base leading-7 text-white/70">Proposed a Modified Encryption Algorithm (MEA) to enhance security against jamming attacks in Mobile Ad-hoc Networks (MANETs). Demonstrated superior decryption and throughput performance over 3DES, AES, and RSA in resource-constrained environments.</p>
+                    <a class="mt-6 inline-block text-sm font-semibold text-lime underline decoration-sage decoration-2 underline-offset-4 hover:text-white"
+                       href="https://ieeexplore.ieee.org/document/10151635" target="_blank" rel="noopener noreferrer">Read the research paper ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 / CERTIFICATIONS (Ready for Desktop Certificate Uploads) -->
+    <section id="certifications" class="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+        <div class="fade-up flex flex-col justify-between gap-6 border-b border-line pb-8 sm:flex-row sm:items-end">
+            <div>
+                <p class="font-mono text-xs uppercase tracking-[.2em] text-sage">05 / Certifications</p>
+                <h2 class="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-6xl">Verified <span class="text-sage">credentials.</span></h2>
+            </div>
+            <p class="max-w-xs text-sm leading-6 text-ink/55">Dedicated section configured for certificate PDFs/images and credential verification links.</p>
+        </div>
+
+        <!-- Add certificate PDFs/images into ./certificates/ and update each card's title, issuer, date, and href -->
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+            <article class="fade-up flex flex-col justify-between rounded-3xl border border-line bg-[#e9efe1]/55 p-7">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-ink/45">Certificate 01</p>
+                    <h3 class="mt-3 font-display text-xl font-semibold">Java / Spring Boot Certification</h3>
+                    <p class="mt-2 text-sm text-ink/60">Issuing Organization · Year</p>
+                    <p class="mt-4 text-sm leading-6 text-ink/65">Ready to link your certificate file from <code class="font-mono text-xs text-ink">certificates/</code> once added.</p>
+                </div>
+                <span class="mt-6 inline-block font-mono text-xs uppercase tracking-wider text-sage">Awaiting certificate file</span>
+            </article>
+
+            <article class="fade-up flex flex-col justify-between rounded-3xl border border-line bg-[#e9efe1]/55 p-7">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-ink/45">Certificate 02</p>
+                    <h3 class="mt-3 font-display text-xl font-semibold">AWS / Cloud Certification</h3>
+                    <p class="mt-2 text-sm text-ink/60">Issuing Organization · Year</p>
+                    <p class="mt-4 text-sm leading-6 text-ink/65">Ready to link your certificate file from <code class="font-mono text-xs text-ink">certificates/</code> once added.</p>
+                </div>
+                <span class="mt-6 inline-block font-mono text-xs uppercase tracking-wider text-sage">Awaiting certificate file</span>
+            </article>
+
+            <article class="fade-up flex flex-col justify-between rounded-3xl border border-line bg-[#e9efe1]/55 p-7">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-ink/45">Certificate 03</p>
+                    <h3 class="mt-3 font-display text-xl font-semibold">SQL / Backend Credential</h3>
+                    <p class="mt-2 text-sm text-ink/60">Issuing Organization · Year</p>
+                    <p class="mt-4 text-sm leading-6 text-ink/65">Ready to link your certificate file from <code class="font-mono text-xs text-ink">certificates/</code> once added.</p>
+                </div>
+                <span class="mt-6 inline-block font-mono text-xs uppercase tracking-wider text-sage">Awaiting certificate file</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- 06 / CONTACT -->
+    <section id="contact"
+             class="mx-6 mb-8 mt-4 overflow-hidden rounded-[2rem] bg-ink px-7 py-16 text-white sm:px-12 lg:mx-10 lg:px-20 lg:py-20">
+        <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+                <p class="font-mono text-xs uppercase tracking-[.2em] text-lime">06 / Contact</p>
+                <h2 class="mt-5 max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+                    Let’s build<br><span class="text-sage">resilient systems.</span></h2>
+                <p class="mt-6 max-w-xl text-sm leading-6 text-white/60">
+                    Immediate Joiner (0 Days Notice) · Open to Pune, Bengaluru, Mumbai, Hyderabad, Delhi/NCR, Nagpur &amp; Remote.
+                </p>
+            </div>
+            <div>
+                <a href="mailto:nainikapkaware19@gmail.com"
+                   class="inline-flex rounded-full bg-lime px-6 py-3 text-sm font-semibold text-ink transition hover:bg-white">Email
+                    Nainika ↗</a>
+                <p class="mt-4 font-mono text-xs text-white/55">nainikapkaware19@gmail.com</p>
+                <p class="mt-1 font-mono text-xs text-white/45">+91-9699772466</p>
+                <div class="mt-6 flex flex-wrap gap-5 text-sm font-semibold">
+                    <a href="https://www.linkedin.com/in/nainikakaware1910/" target="_blank" rel="noopener noreferrer"
+                       class="underline decoration-sage decoration-2 underline-offset-4 hover:text-lime"
+                       aria-label="Nainika Kaware on LinkedIn">LinkedIn ↗</a>
+                    <a href="https://github.com/nainikak19" target="_blank" rel="noopener noreferrer"
+                       class="underline decoration-sage decoration-2 underline-offset-4 hover:text-lime"
+                       aria-label="Nainika Kaware on GitHub">GitHub ↗</a>
+                    <a href="resume/Nainika_Kaware_Java_Backend_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                       class="underline decoration-sage decoration-2 underline-offset-4 hover:text-lime"
+                       data-resume-link>Resume PDF ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="mx-auto flex max-w-7xl flex-col gap-4 px-6 pb-8 pt-4 text-xs text-ink/45 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+    <span>© 2026 Nainika Kaware</span>
+    <span>Java Backend Developer · Spring Boot · AWS · MySQL</span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
